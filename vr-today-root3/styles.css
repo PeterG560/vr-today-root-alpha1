@@ -1,0 +1,68 @@
+:root{
+  --cell-size: 44px;            /* baseline cell size; adjust if needed */
+  --border-color: #000;
+  --grid-font: Calibri, Arial, system-ui, sans-serif;
+  --btn-font: Calibri, Arial, system-ui, sans-serif;
+}
+
+/* 17×12 grid using CSS Grid */
+.grid{
+  display: grid;
+  grid-template-columns: repeat(17, var(--cell-size));
+  grid-template-rows: repeat(12, var(--cell-size));
+  border: 1px solid var(--border-color);
+  width: calc(17 * var(--cell-size));
+  font-family: var(--grid-font);
+}
+
+/* base cell with vertical borders visible */
+.cell{
+  box-sizing: border-box;
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid rgba(0,0,0,0); /* we keep horizontals neutral here */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+/* Leftmost border on first column */
+.cell.col-1{
+  border-left: 1px solid var(--border-color);
+}
+
+/* Top border on first row */
+.cell.row-1{
+  border-top: 1px solid var(--border-color);
+}
+
+/* Merge helpers for row 12 menu buttons */
+.merge{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--btn-font);
+  font-weight: 700;
+  font-size: 11px;
+  color: #000;
+  border: 2px solid var(--border-color); /* simulate “double” feel */
+  outline: 1px solid var(--border-color);
+}
+
+/* Positioning merged groups in row 12 */
+.b12-e12 { grid-column: 2 / 6;  grid-row: 12 / 13; } /* B..E */
+.f12-h12 { grid-column: 6 / 9;  grid-row: 12 / 13; } /* F..H */
+.i12-k12 { grid-column: 9 / 12; grid-row: 12 / 13; } /* I..K */
+.l12-n12 { grid-column: 12 / 15;grid-row: 12 / 13; } /* L..N */
+.o12-q12 { grid-column: 15 / 18;grid-row: 12 / 13; } /* O..Q */
+
+body{
+  padding: 16px;
+  background: #fff;
+}
+
+.legend{
+  margin-bottom: 8px;
+  font-family: var(--grid-font);
+  font-size: 13px;
+}
